@@ -100,3 +100,8 @@ Route::prefix('laboratorium/laporan')->group(function () {
 
 // ===== LATIHAN 18 (Praktik 3): halaman profil dari branch fitur-profil =====
 Route::get('/profil', [ProfilController::class, 'index']);
+
+// ===== LATIHAN 18 (Proyek Mini 18.4): halaman kontak dari branch fitur-kontak =====
+Route::get('/kontak', function () {
+    return view('kontak');
+});
