@@ -33,4 +33,22 @@ class HalamanIndukTest extends TestCase
             $this->assertLessThan(500, $status, "Tautan {$tautan} menghasilkan status {$status}");
         }
     }
+
+    public function test_daftar_tugas_versi_sederhana_semua_tautan_internal_tidak_error_500(): void
+    {
+        $response = $this->get('/daftar-tugas2');
+        $response->assertStatus(200)->assertSee('Pertemuan 18');
+
+        preg_match_all('/href="([^"]+)"/', $response->getContent(), $cocok);
+
+        foreach (array_unique($cocok[1]) as $tautan) {
+            $tautan = html_entity_decode($tautan);
+            // Lewati dd() yang sengaja menghentikan eksekusi dan tautan ke luar (GitHub)
+            if (str_contains($tautan, 'debug=1') || str_starts_with($tautan, 'https://github.com')) {
+                continue;
+            }
+            $status = $this->get($tautan)->getStatusCode();
+            $this->assertLessThan(500, $status, "Tautan {$tautan} menghasilkan status {$status}");
+        }
+    }
 }

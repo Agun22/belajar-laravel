@@ -108,3 +108,6 @@ Route::get('/kontak', function () {
 
 // ===== TUGAS 18: Lembar Kerja Mahasiswa (LKM) pengelolaan proyek dengan Git =====
 Route::view('/lkm-git', 'lkm_git');
+
+// ===== HALAMAN INDUK VERSI SEDERHANA (polos, tanpa desain) =====
+Route::view('/daftar-tugas2', 'daftar_tugas2');
