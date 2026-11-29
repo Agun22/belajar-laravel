@@ -8,6 +8,7 @@ use App\Http\Controllers\LaboratoriumController;
 use App\Http\Controllers\PerpusAuthController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LaporanLaboratoriumController;
+use App\Http\Controllers\ProfilController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -96,3 +97,6 @@ Route::prefix('laboratorium/laporan')->group(function () {
     Route::get('/pdf', [LaporanLaboratoriumController::class, 'exportPdf']);
     Route::get('/excel', [LaporanLaboratoriumController::class, 'exportExcel']);
 });
+
+// ===== LATIHAN 18 (Praktik 3): halaman profil dari branch fitur-profil =====
+Route::get('/profil', [ProfilController::class, 'index']);
