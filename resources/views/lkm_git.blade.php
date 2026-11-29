@@ -38,7 +38,7 @@
                 <tr><td>Nama Lengkap / NIM</td><td>Agun Afriansah / 231011402455</td></tr>
                 <tr><td>Kelas / Program Studi</td><td>07TPLP013 / Teknik Informatika</td></tr>
                 <tr><td>Nama Proyek Web Laravel Mandiri</td><td>Sistem Informasi Direktori &amp; Inventaris Laboratorium Komputer Kampus (repositori <code>belajar-laravel</code>)</td></tr>
-                <tr><td>URL Repositori GitHub</td><td class="isi">https://github.com/... (diisi setelah <code>git push</code>)</td></tr>
+                <tr><td>URL Repositori GitHub</td><td><a href="https://github.com/Agun22/belajar-laravel" target="_blank">https://github.com/Agun22/belajar-laravel</a></td></tr>
                 <tr><td>Verifikasi .gitignore (.env &amp; vendor aman?)</td><td><span class="ok">YA</span> Sudah diabaikan. Dari 98 file di commit awal, tidak ada <code>.env</code> maupun file di <code>vendor/</code>.</td></tr>
             </table>
         </div>
@@ -94,9 +94,9 @@
                     <tr>
                         <td>6</td>
                         <td>Sinkronisasi ke GitHub (Push)</td>
-                        <td><code>git remote add origin &lt;url&gt;</code> &amp; <code>git push -u origin main</code></td>
+                        <td><code>git remote add origin https://github.com/Agun22/belajar-laravel.git</code> &amp; <code>git push -u origin main</code></td>
                         <td>origin/main</td>
-                        <td><span class="open">BELUM</span> Dijalankan sendiri dengan akun GitHub pribadi.</td>
+                        <td><span class="ok">Tampil di GitHub: Ya</span> Output: <code>* [new branch] main -&gt; main</code>, 196 objek terkirim.</td>
                     </tr>
                 </tbody>
             </table>
@@ -117,7 +117,7 @@
             <li><b>Nama branch bawaan <code>master</code>.</b> Setelah <code>git init</code>, branch aktif bernama <code>master</code>, sedangkan modul memakai <code>main</code>. Solusi: <code>git branch -M main</code>. Agar proyek berikutnya langsung <code>main</code>, jalankan <code>git config --global init.defaultBranch main</code>.</li>
             <li><b>Peringatan "CRLF will be replaced by LF".</b> Ini muncul karena Windows memakai akhir baris CRLF. Peringatan ini bukan error; isi kode tetap sama, Git hanya menyeragamkan akhir baris saat menyimpan.</li>
             <li><b>Paket baru mengubah <code>composer.json</code> dan <code>composer.lock</code>.</b> Pemasangan <code>barryvdh/laravel-dompdf</code> mengubah kedua file ini, jadi keduanya ikut di-commit. Dengan begitu, siapa pun yang meng-<code>clone</code> cukup menjalankan <code>composer install</code> untuk mendapat versi paket yang sama. Folder <code>vendor/</code> tetap tidak ikut ter-commit.</li>
-            <li><b>Push ke GitHub.</b> GitHub tidak menerima password biasa lewat HTTPS. Login lewat jendela Git Credential Manager atau pakai Personal Access Token.</li>
+            <li><b>Push ke GitHub.</b> GitHub tidak menerima password biasa lewat HTTPS. Login dilakukan lewat jendela Git Credential Manager, lalu <code>git push -u origin main</code> berhasil tanpa kendala.</li>
         </ol>
 
         <h2>Bahan Diskusi Kelas (Bagian A)</h2>
