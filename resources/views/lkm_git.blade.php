@@ -35,8 +35,8 @@
         <h2>Identitas Mahasiswa &amp; Repositori</h2>
         <div class="table-wrap">
             <table class="identitas">
-                <tr><td>Nama Lengkap / NIM</td><td class="isi">isi nama lengkap / NIM</td></tr>
-                <tr><td>Kelas / Program Studi</td><td class="isi">isi kelas / Teknik Informatika</td></tr>
+                <tr><td>Nama Lengkap / NIM</td><td>Agun Afriansah / 231011402455</td></tr>
+                <tr><td>Kelas / Program Studi</td><td>07TPLP013 / Teknik Informatika</td></tr>
                 <tr><td>Nama Proyek Web Laravel Mandiri</td><td>Sistem Informasi Direktori &amp; Inventaris Laboratorium Komputer Kampus (repositori <code>belajar-laravel</code>)</td></tr>
                 <tr><td>URL Repositori GitHub</td><td class="isi">https://github.com/... (diisi setelah <code>git push</code>)</td></tr>
                 <tr><td>Verifikasi .gitignore (.env &amp; vendor aman?)</td><td><span class="ok">YA</span> Sudah diabaikan. Dari 98 file di commit awal, tidak ada <code>.env</code> maupun file di <code>vendor/</code>.</td></tr>

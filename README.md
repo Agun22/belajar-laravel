@@ -4,9 +4,10 @@ Proyek Laravel 12 berisi seluruh latihan dan tugas mata kuliah Pemrograman Web, 
 Proyek mandirinya adalah **Sistem Informasi Direktori & Inventaris Laboratorium Komputer Kampus**. Semua
 hasil latihan dan tugas bisa dibuka dari satu halaman induk, yaitu `/daftar-tugas`.
 
-**Pembuat:** _isi nama lengkap_ / **NIM:** _isi NIM_
-**Kelas / Program Studi:** _isi kelas_ / Teknik Informatika
-**Dosen Pengampu:** Septa, S.Kom., M.Kom.
+- **Nama:** Agun Afriansah
+- **NIM:** 231011402455
+- **Kelas / Program Studi:** 07TPLP013 / Teknik Informatika
+- **Dosen Pengampu:** Septa, S.Kom., M.Kom.
 
 ## Isi Proyek
 
