@@ -75,3 +75,8 @@ Route::prefix('perpus')->group(function () {
 // ===== HALAMAN INDUK: Daftar Seluruh Latihan & Tugas Pertemuan 13-16 =====
 Route::view('/daftar-tugas', 'daftar_tugas');
 Route::view('/laporan-pengujian', 'laporan_pengujian');
+
+// ===== LATIHAN 18 (Praktik 2): route baru untuk latihan git diff =====
+Route::get('/tentang', function () {
+    return "Portal Akademik Versi 1.1";
+});
