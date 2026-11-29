@@ -78,6 +78,7 @@
             </table>
         </div>
 
+        <a href="{{ url('/laboratorium/laporan') }}" class="kembali">Laporan &amp; Export (PDF/Excel)</a>
         <a href="{{ url('/daftar-tugas') }}" class="kembali">&laquo; Kembali ke Daftar Tugas &amp; Latihan</a>
     </div>
 </body>

@@ -7,6 +7,7 @@ use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\LaboratoriumController;
 use App\Http\Controllers\PerpusAuthController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\LaporanLaboratoriumController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -87,4 +88,11 @@ Route::prefix('laporan')->group(function () {
     Route::get('/', [LaporanController::class, 'index']);
     Route::get('/pdf', [LaporanController::class, 'exportPdf']);
     Route::get('/excel', [LaporanController::class, 'exportExcel']);
+});
+
+// ===== TUGAS 17: Laporan Inventaris Laboratorium (proyek mandiri) =====
+Route::prefix('laboratorium/laporan')->group(function () {
+    Route::get('/', [LaporanLaboratoriumController::class, 'index']);
+    Route::get('/pdf', [LaporanLaboratoriumController::class, 'exportPdf']);
+    Route::get('/excel', [LaporanLaboratoriumController::class, 'exportExcel']);
 });
