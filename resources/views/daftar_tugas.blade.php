@@ -20,6 +20,8 @@
         .p14 { background: #2c3e50; }
         .p15 { background: #2980b9; }
         .p16 { background: #16a085; }
+        .p17 { background: #8e44ad; }
+        .p18 { background: #d35400; }
         .card-body { padding: 16px 20px 20px; flex: 1; }
         .blok { margin-bottom: 16px; }
         .blok:last-child { margin-bottom: 0; }
@@ -40,7 +42,7 @@
     <div class="wrap">
         <header>
             <h1>Daftar Latihan &amp; Tugas Pemrograman Web (Laravel)</h1>
-            <p>Pertemuan 13 sampai 16. Klik tautan untuk membuka hasil setiap latihan dan tugas.</p>
+            <p>Pertemuan 13 sampai 18. Klik tautan untuk membuka hasil setiap latihan dan tugas.</p>
         </header>
 
         <div class="grid">
@@ -170,13 +172,74 @@
                     </div>
                 </div>
             </section>
+
+            {{-- PERTEMUAN 17 --}}
+            <section class="card">
+                <div class="card-head p17">
+                    <small>Pertemuan 17</small>
+                    <h2>Laporan &amp; Export Data</h2>
+                </div>
+                <div class="card-body">
+                    <div class="blok">
+                        <span class="label latihan">LATIHAN</span>
+                        <h3>Laporan Kas Himpunan Mahasiswa</h3>
+                        <p>Filter kategori, preview/download PDF (DomPDF), export CSV UTF-8 BOM, dan cetak langsung dengan <code>@media print</code>.</p>
+                        <div class="links">
+                            <a class="utama" href="{{ url('/laporan') }}">Buka Laporan</a>
+                            <a href="{{ url('/laporan?kategori=Pengeluaran') }}">Filter Pengeluaran</a>
+                            <a href="{{ url('/laporan/pdf?kategori=Semua&mode=stream') }}" target="_blank">Preview PDF</a>
+                            <a href="{{ url('/laporan/excel?kategori=Semua') }}">Unduh CSV</a>
+                        </div>
+                    </div>
+                    <div class="blok">
+                        <span class="label tugas">TUGAS</span>
+                        <h3>Laporan Inventaris Laboratorium</h3>
+                        <p>Kop surat lab, tanggal cetak, rekap total PC, kolom tanda tangan, filter status yang ikut ke tombol export.</p>
+                        <div class="links">
+                            <a class="utama" href="{{ url('/laboratorium/laporan') }}">Buka Laporan Lab</a>
+                            <a href="{{ url('/laboratorium/laporan?status=Maintenance') }}">Filter Maintenance</a>
+                            <a href="{{ url('/laboratorium/laporan/pdf?status=Semua&mode=stream') }}" target="_blank">Preview PDF</a>
+                            <a href="{{ url('/laboratorium/laporan/excel?status=Semua') }}">Unduh CSV</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {{-- PERTEMUAN 18 --}}
+            <section class="card">
+                <div class="card-head p18">
+                    <small>Pertemuan 18</small>
+                    <h2>Version Control &amp; Git</h2>
+                </div>
+                <div class="card-body">
+                    <div class="blok">
+                        <span class="label latihan">LATIHAN</span>
+                        <h3>Praktik Git: diff, branch, merge</h3>
+                        <p>Route <code>/tentang</code> (git diff), halaman profil dari branch <code>fitur-profil</code>, halaman kontak dari branch <code>fitur-kontak</code>.</p>
+                        <div class="links">
+                            <a class="utama" href="{{ url('/profil') }}">Profil</a>
+                            <a href="{{ url('/kontak') }}">Kontak Kampus</a>
+                            <a href="{{ url('/tentang') }}">Tentang</a>
+                        </div>
+                    </div>
+                    <div class="blok">
+                        <span class="label tugas">TUGAS</span>
+                        <h3>Pengelolaan Proyek Mandiri dengan Git</h3>
+                        <p>Branch <code>fitur-laporan-lab</code> dan <code>fitur-readme-dokumentasi</code>, merge ke <code>main</code>, README, serta Lembar Kerja Mahasiswa.</p>
+                        <div class="links">
+                            <a class="utama" href="{{ url('/lkm-git') }}">Lembar Kerja Git</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
 
         <div class="catatan">
             <b>Catatan:</b><br>
             &bull; Halaman Dashboard (Pertemuan 14) wajib login dulu. Akun Portal Akademik (admin/mahasiswa) berbeda role dengan akun E-Perpustakaan (pustakawan/anggota).<br>
             &bull; Pengujian otomatis dijalankan dari terminal dengan perintah <code>php artisan test</code>.<br>
-            &bull; Catatan log (info, warning, error) tersimpan di <code>storage/logs/laravel.log</code>.
+            &bull; Catatan log (info, warning, error) tersimpan di <code>storage/logs/laravel.log</code>.<br>
+            &bull; Riwayat versi proyek dapat dilihat dengan <code>git log --oneline --graph --decorate</code>.
         </div>
     </div>
 </body>

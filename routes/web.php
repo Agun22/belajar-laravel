@@ -105,3 +105,6 @@ Route::get('/profil', [ProfilController::class, 'index']);
 Route::get('/kontak', function () {
     return view('kontak');
 });
+
+// ===== TUGAS 18: Lembar Kerja Mahasiswa (LKM) pengelolaan proyek dengan Git =====
+Route::view('/lkm-git', 'lkm_git');
