@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\LaboratoriumController;
 use App\Http\Controllers\PerpusAuthController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -79,4 +80,11 @@ Route::view('/laporan-pengujian', 'laporan_pengujian');
 // ===== LATIHAN 18 (Praktik 2): route baru untuk latihan git diff =====
 Route::get('/tentang', function () {
     return "Portal Akademik Versi 1.1";
+});
+
+// ===== LATIHAN 17: Laporan Kas & Transaksi Himpunan Mahasiswa (Filter, Print, PDF, Excel) =====
+Route::prefix('laporan')->group(function () {
+    Route::get('/', [LaporanController::class, 'index']);
+    Route::get('/pdf', [LaporanController::class, 'exportPdf']);
+    Route::get('/excel', [LaporanController::class, 'exportExcel']);
 });
