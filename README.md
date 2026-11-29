@@ -1,59 +1,74 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Belajar Laravel: Latihan & Tugas Pemrograman Web (Pertemuan 13–18)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyek Laravel 12 berisi seluruh latihan dan tugas mata kuliah Pemrograman Web, Pertemuan 13 sampai 18.
+Proyek mandirinya adalah **Sistem Informasi Direktori & Inventaris Laboratorium Komputer Kampus**. Semua
+hasil latihan dan tugas bisa dibuka dari satu halaman induk, yaitu `/daftar-tugas`.
 
-## About Laravel
+**Pembuat:** _isi nama lengkap_ / **NIM:** _isi NIM_
+**Kelas / Program Studi:** _isi kelas_ / Teknik Informatika
+**Dosen Pengampu:** Septa, S.Kom., M.Kom.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Isi Proyek
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Pertemuan | Latihan | Tugas (proyek mandiri) |
+|---|---|---|
+| 13. Konsep MVC | Katalog Mata Kuliah (`/matakuliah`) | Direktori & Inventaris Laboratorium (`/laboratorium`) |
+| 14. Autentikasi & Otorisasi | Portal Akademik multi-role (`/register`, `/login`, `/dashboard`) | E-Perpustakaan pustakawan/anggota (`/perpus/...`) |
+| 15. RESTful API | API Mahasiswa + portal konsumen (`/api/mahasiswa`, `/client-mahasiswa`) | API Katalog Buku + halaman konsumen (`/api/buku`, `/perpus/katalog-api`) |
+| 16. Testing & Debugging | Kalkulator IP (`/uji-nilai`) | Simulasi sesi lab + laporan pengujian (`/laboratorium/simulasi/{kode}`, `/laporan-pengujian`) |
+| 17. Laporan & Export | Laporan Kas Himpunan: filter, PDF, CSV, cetak (`/laporan`) | Laporan Inventaris Laboratorium (`/laboratorium/laporan`) |
+| 18. Git & Kolaborasi | `/tentang`, `/profil` (branch `fitur-profil`), `/kontak` (branch `fitur-kontak`) | Branch `fitur-laporan-lab` & `fitur-readme-dokumentasi`, Lembar Kerja Git (`/lkm-git`) |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Kebutuhan
 
-## Learning Laravel
+- PHP 8.2 atau lebih baru, dengan ekstensi `pdo_mysql`, `mbstring`, `dom`, dan `gd` (untuk DomPDF)
+- Composer
+- MySQL/MariaDB (misalnya dari XAMPP)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Cara Menjalankan
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+# 1. Ambil kode dari GitHub
+git clone <url-repositori-ini> belajar-laravel
+cd belajar-laravel
 
-## Laravel Sponsors
+# 2. Pasang library PHP (folder vendor/ tidak ikut diunggah ke GitHub)
+composer install
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# 3. Siapkan file konfigurasi (.env tidak ikut diunggah karena berisi rahasia)
+cp .env.example .env
+php artisan key:generate
+```
 
-### Premium Partners
+Buka `.env`, lalu atur koneksi database. Buat dulu database kosong bernama `latihan_laravel` di phpMyAdmin.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=latihan_laravel
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Contributing
+```bash
+# 4. Buat tabel (users + kolom role, mahasiswas, bukus, sessions, dll.)
+php artisan migrate
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# 5. Jalankan server
+php artisan serve
+```
 
-## Code of Conduct
+Buka **http://127.0.0.1:8000/daftar-tugas** untuk melihat semua latihan dan tugas.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Pengujian Otomatis
 
-## Security Vulnerabilities
+```bash
+php artisan test
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Pengujian memakai SQLite in-memory (diatur di `phpunit.xml`), jadi data di MySQL tidak tersentuh.
 
-## License
+## Catatan Keamanan
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+File `.env` dan folder `vendor/` sudah tercantum di `.gitignore`, sehingga tidak ikut ter-commit maupun ter-push ke GitHub.
