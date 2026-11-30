@@ -32,6 +32,6 @@ class GitLatihanTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Lembar Kerja Mahasiswa (LKM)')
             ->assertSee('fitur-laporan-lab')
-            ->assertSee('80a83ed');
+            ->assertSee('a7e79a3');
     }
 }

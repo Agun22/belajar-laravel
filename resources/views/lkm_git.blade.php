@@ -67,28 +67,28 @@
                         <td>2</td>
                         <td>Commit Awal Proyek Mandiri</td>
                         <td><code>git add .</code> &amp;&amp; <code>git commit -m "Inisialisasi proyek belajar-laravel (Pertemuan 13-16)"</code></td>
-                        <td>main / <code>80a83ed</code></td>
+                        <td>main / <code>a7e79a3</code></td>
                         <td><span class="ok">Berhasil</span> 98 file tercatat.</td>
                     </tr>
                     <tr>
                         <td>3</td>
                         <td>Pembuatan &amp; Commit Branch Fitur 1</td>
                         <td><code>git checkout -b fitur-laporan-lab</code>, <code>git commit -m "Menambahkan laporan inventaris laboratorium ..."</code></td>
-                        <td>fitur-laporan-lab / <code>b826880</code></td>
+                        <td>fitur-laporan-lab / <code>14c13e9</code></td>
                         <td><span class="ok">Berhasil</span> Fitur Tugas 17 (PDF, CSV, cetak).</td>
                     </tr>
                     <tr>
                         <td>4</td>
                         <td>Pembuatan &amp; Commit Branch Fitur 2</td>
                         <td><code>git checkout -b fitur-readme-dokumentasi</code>, <code>git commit -m "Menambahkan dokumentasi README proyek"</code></td>
-                        <td>fitur-readme-dokumentasi / <code>aac7791</code></td>
+                        <td>fitur-readme-dokumentasi / <code>29718bf</code></td>
                         <td><span class="ok">Berhasil</span> README.md + halaman LKM ini.</td>
                     </tr>
                     <tr>
                         <td>5</td>
                         <td>Penggabungan ke Branch Utama</td>
                         <td><code>git checkout main</code> &amp;&amp; <code>git merge fitur-laporan-lab</code></td>
-                        <td>main / <code>b826880</code></td>
+                        <td>main / <code>14c13e9</code></td>
                         <td><span class="ok">Fast-forward</span> Tanpa conflict. Cabang <code>fitur-readme-dokumentasi</code> digabung dengan cara yang sama.</td>
                     </tr>
                     <tr>
@@ -103,13 +103,13 @@
         </div>
 
         <h2>Riwayat Commit (<code>git log --oneline --graph --decorate</code>)</h2>
-<pre>* aac7791 Menambahkan dokumentasi README proyek            (fitur-readme-dokumentasi)
-* c6ad1f0 Menambahkan halaman kontak kampus                 (fitur-kontak, Latihan 18.4)
-* 456d7d3 Menambahkan modul halaman profil mahasiswa        (fitur-profil, Latihan 18 Praktik 3)
-* b826880 Menambahkan laporan inventaris laboratorium ...   (fitur-laporan-lab, Tugas 17)
-* e40e4e7 Menambahkan modul laporan kas himpunan ...        (fitur-laporan-kas, Latihan 17)
-* fe03bd0 Menambahkan route halaman tentang kampus          (Latihan 18 Praktik 2)
-* 80a83ed Inisialisasi proyek belajar-laravel (Pertemuan 13-16)</pre>
+<pre>* 29718bf Menambahkan dokumentasi README proyek            (fitur-readme-dokumentasi)
+* fecc967 Menambahkan halaman kontak kampus                 (fitur-kontak, Latihan 18.4)
+* 6704144 Menambahkan modul halaman profil mahasiswa        (fitur-profil, Latihan 18 Praktik 3)
+* 14c13e9 Menambahkan laporan inventaris laboratorium ...   (fitur-laporan-lab, Tugas 17)
+* d10bfad Menambahkan modul laporan kas himpunan ...        (fitur-laporan-kas, Latihan 17)
+* 82f500a Menambahkan route halaman tentang kampus          (Latihan 18 Praktik 2)
+* a7e79a3 Inisialisasi proyek belajar-laravel (Pertemuan 13-16)</pre>
         <p class="sub">Jalankan <code>git log --oneline --graph --decorate</code> di terminal untuk melihat riwayat terbaru, termasuk commit halaman LKM ini.</p>
 
         <h2>Catatan Kendala / Analisis Refleksi</h2>
@@ -117,6 +117,7 @@
             <li><b>Nama branch bawaan <code>master</code>.</b> Setelah <code>git init</code>, branch aktif bernama <code>master</code>, sedangkan modul memakai <code>main</code>. Solusi: <code>git branch -M main</code>. Agar proyek berikutnya langsung <code>main</code>, jalankan <code>git config --global init.defaultBranch main</code>.</li>
             <li><b>Peringatan "CRLF will be replaced by LF".</b> Ini muncul karena Windows memakai akhir baris CRLF. Peringatan ini bukan error; isi kode tetap sama, Git hanya menyeragamkan akhir baris saat menyimpan.</li>
             <li><b>Paket baru mengubah <code>composer.json</code> dan <code>composer.lock</code>.</b> Pemasangan <code>barryvdh/laravel-dompdf</code> mengubah kedua file ini, jadi keduanya ikut di-commit. Dengan begitu, siapa pun yang meng-<code>clone</code> cukup menjalankan <code>composer install</code> untuk mendapat versi paket yang sama. Folder <code>vendor/</code> tetap tidak ikut ter-commit.</li>
+            <li><b>Commit tercatat atas nama akun GitHub orang lain.</b> Identitas Git di laptop masih memakai email lama (<code>Agun@gmail.com</code>). GitHub mencocokkan penulis commit berdasarkan email, sehingga commit tampil atas nama akun lain yang memakai email tersebut. Solusi: atur ulang identitas dengan <code>git config --global user.name "Agun Afriansah"</code> dan <code>git config --global user.email</code> (email akun GitHub Agun22), tulis ulang penulis commit lama, lalu <code>git push --force origin --all</code>. Akibatnya semua hash commit berubah, dan tabel di atas sudah memakai hash yang baru.</li>
             <li><b>Push ke GitHub.</b> GitHub tidak menerima password biasa lewat HTTPS. Login dilakukan lewat jendela Git Credential Manager, lalu <code>git push -u origin main</code> berhasil tanpa kendala.</li>
         </ol>
 
