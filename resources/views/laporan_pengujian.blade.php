@@ -123,8 +123,8 @@
                         <td><code>resources/views/client_mahasiswa.blade.php</code></td>
                         <td>Celah keamanan (XSS)</td>
                         <td>Data dari API (misalnya nama mahasiswa) disisipkan ke tabel dengan <code>innerHTML</code>, sehingga teks berisi tag HTML/script akan dijalankan oleh browser.</td>
-                        <td>Membuat sel tabel dengan <code>textContent</code>, seperti pada halaman Katalog Buku API.</td>
-                        <td><span class="open">MENUNGGU</span></td>
+                        <td>Membuat sel tabel dengan <code>textContent</code>, seperti pada halaman Katalog Buku API. Sudah diterapkan pada audit keamanan Pertemuan 19 (<a href="{{ url('/audit-keamanan') }}">lihat audit</a>).</td>
+                        <td><span class="pass">DIPERBAIKI</span></td>
                     </tr>
                     <tr>
                         <td>2</td>

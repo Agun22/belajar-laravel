@@ -118,3 +118,6 @@ Route::prefix('lab-keamanan')->group(function () {
     Route::get('/', [KeamananController::class, 'index']);
     Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
 });
+
+// ===== TUGAS 19: Lembar Kerja Audit Keamanan XSS & SQL Injection (proyek mandiri) =====
+Route::view('/audit-keamanan', 'audit_keamanan');

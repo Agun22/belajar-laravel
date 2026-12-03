@@ -22,6 +22,7 @@
         .p16 { background: #16a085; }
         .p17 { background: #8e44ad; }
         .p18 { background: #d35400; }
+        .p19 { background: #1b365d; }
         .card-body { padding: 16px 20px 20px; flex: 1; }
         .blok { margin-bottom: 16px; }
         .blok:last-child { margin-bottom: 0; }
@@ -42,7 +43,7 @@
     <div class="wrap">
         <header>
             <h1>Daftar Latihan &amp; Tugas Pemrograman Web (Laravel)</h1>
-            <p>Pertemuan 13 sampai 18. Klik tautan untuk membuka hasil setiap latihan dan tugas.</p>
+            <p>Pertemuan 13 sampai 19. Klik tautan untuk membuka hasil setiap latihan dan tugas.</p>
         </header>
 
         <div class="grid">
@@ -228,6 +229,37 @@
                         <p>Branch <code>fitur-laporan-lab</code> dan <code>fitur-readme-dokumentasi</code>, merge ke <code>main</code>, README, serta Lembar Kerja Mahasiswa.</p>
                         <div class="links">
                             <a class="utama" href="{{ url('/lkm-git') }}">Lembar Kerja Git</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {{-- PERTEMUAN 19 --}}
+            <section class="card">
+                <div class="card-head p19">
+                    <small>Pertemuan 19</small>
+                    <h2>Keamanan Web: XSS &amp; SQL Injection</h2>
+                </div>
+                <div class="card-body">
+                    <div class="blok">
+                        <span class="label latihan">LATIHAN</span>
+                        <h3>Laboratorium Uji Keamanan Web</h3>
+                        <p>Pencarian anggota anti-SQLi (Eloquent binding + whitelist sort) dan papan komentar anti-XSS (Blade escaping + <code>@csrf</code>).</p>
+                        <div class="links">
+                            <a class="utama" href="{{ url('/lab-keamanan') }}">Buka Lab Keamanan</a>
+                            <a href="{{ url('/lab-keamanan?q=%27%20OR%20%271%27%3D%271') }}">Uji ' OR '1'='1</a>
+                            <a href="{{ url('/lab-keamanan?sort=id%3BDROP') }}">Uji sort=id;DROP</a>
+                        </div>
+                    </div>
+                    <div class="blok">
+                        <span class="label tugas">TUGAS</span>
+                        <h3>Audit Keamanan Proyek Mandiri</h3>
+                        <p>Perbaikan DOM-XSS di portal mahasiswa, pencarian buku aman, uji payload XSS &amp; SQLi, serta lembar kerja audit.</p>
+                        <div class="links">
+                            <a class="utama" href="{{ url('/audit-keamanan') }}">Lembar Kerja Audit</a>
+                            <a href="{{ url('/perpus/katalog-api') }}">Cari Buku (uji SQLi)</a>
+                            <a href="{{ url('/api/buku?q=%27%20OR%20%271%27%3D%271') }}" target="_blank">JSON payload SQLi</a>
+                            <a href="{{ url('/client-mahasiswa') }}">Portal Mahasiswa (uji XSS)</a>
                         </div>
                     </div>
                 </div>

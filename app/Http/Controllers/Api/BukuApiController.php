@@ -9,10 +9,42 @@ use Illuminate\Support\Facades\Validator;
 
 class BukuApiController extends Controller
 {
-    // 1. GET /api/buku -> seluruh koleksi buku
-    public function index()
+    // 1. GET /api/buku?q=...&sort=... -> koleksi buku (dengan pencarian & pengurutan aman)
+    public function index(Request $request)
     {
-        $bukus = Buku::orderBy('id', 'asc')->get();
+        // AUDIT KEAMANAN (Pertemuan 19): validasi di server. Kata kunci wajib teks biasa
+        // (bukan array) dan maksimal 50 karakter, sehingga input aneh ditolak 422, bukan error 500.
+        $validator = Validator::make($request->query(), [
+            'q'    => 'nullable|string|max:50',
+            'sort' => 'nullable|string|max:30',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => false,
+                'pesan'  => 'Parameter pencarian tidak valid!',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        // Nama kolom tidak bisa diikat dengan parameter binding, jadi wajib whitelist
+        $kolomDiizinkan = ['kode_buku', 'judul_buku', 'penulis', 'stok'];
+        $sortInput = $request->query('sort', 'id');
+        $sort = in_array($sortInput, $kolomDiizinkan, true) ? $sortInput : 'id';
+
+        // Pencarian memakai Eloquent where() -> PDO Prepared Statement (Parameter Binding)
+        $keyword = $request->query('q');
+        $query = Buku::query();
+
+        if (!empty($keyword)) {
+            $query->where(function ($sub) use ($keyword) {
+                $sub->where('kode_buku', 'like', '%' . $keyword . '%')
+                    ->orWhere('judul_buku', 'like', '%' . $keyword . '%')
+                    ->orWhere('penulis', 'like', '%' . $keyword . '%');
+            });
+        }
+
+        $bukus = $query->orderBy($sort, 'asc')->get();
 
         return response()->json([
             'status'      => true,

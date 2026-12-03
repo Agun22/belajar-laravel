@@ -43,6 +43,19 @@
             <button type="submit" class="btn-simpan">+ Simpan ke API</button>
         </form>
 
+        <!-- Pencarian & pengurutan: GET /api/buku?q=...&sort=... (diuji dengan payload SQL Injection & XSS) -->
+        <form id="formCari" class="form-row">
+            <input type="text" id="q" maxlength="50" placeholder="Cari kode / judul / penulis (coba: ' OR '1'='1)">
+            <select id="sort" style="padding: 9px; border: 1px solid #ccc; border-radius: 5px;">
+                <option value="id">Urutkan: Terbaru Ditambah</option>
+                <option value="kode_buku">Urutkan: Kode Buku</option>
+                <option value="judul_buku">Urutkan: Judul</option>
+                <option value="penulis">Urutkan: Penulis</option>
+                <option value="stok">Urutkan: Stok</option>
+            </select>
+            <button type="submit" class="btn-simpan">Cari</button>
+        </form>
+
         <!-- Tabel diisi otomatis dari GET /api/buku -->
         <div class="table-wrap">
             <table>
@@ -90,17 +103,29 @@
             return td;
         }
 
-        // 1. GET /api/buku
+        // 1. GET /api/buku (ikut membawa kata kunci & urutan dari form pencarian)
         async function muatBuku() {
             const tbody = document.getElementById('tabelBuku');
+            const params = new URLSearchParams();
+            const q = document.getElementById('q').value.trim();
+            if (q !== '') params.set('q', q);
+            params.set('sort', document.getElementById('sort').value);
+
             try {
-                const res = await fetch(API_URL, { headers: { 'Accept': 'application/json' } });
+                const res = await fetch(API_URL + '?' + params.toString(), { headers: { 'Accept': 'application/json' } });
                 setIndikator(res.status);
                 const json = await res.json();
 
                 tbody.innerHTML = '';
+                if (!res.ok) {
+                    tbody.innerHTML = '<tr><td colspan="5">Parameter pencarian ditolak server.</td></tr>';
+                    tampilkanPesan(json.pesan, false);
+                    return;
+                }
                 if (!json.data || json.data.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="5">Belum ada buku di dalam katalog API.</td></tr>';
+                    tbody.innerHTML = q === ''
+                        ? '<tr><td colspan="5">Belum ada buku di dalam katalog API.</td></tr>'
+                        : '<tr><td colspan="5">Tidak ada buku yang cocok dengan kata kunci tersebut.</td></tr>';
                     return;
                 }
 
@@ -156,6 +181,12 @@
                 }
                 tampilkanPesan(json.pesan + detail, false);
             }
+        });
+
+        // Form pencarian memuat ulang tabel tanpa me-refresh halaman
+        document.getElementById('formCari').addEventListener('submit', function (e) {
+            e.preventDefault();
+            muatBuku();
         });
 
         // 3. DELETE /api/buku/{id}

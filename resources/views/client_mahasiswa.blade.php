@@ -78,18 +78,27 @@
                 return;
             }
 
+            // PERBAIKAN AUDIT KEAMANAN (Pertemuan 19): sebelumnya baris tabel disusun sebagai teks HTML
+            // lalu ditambahkan lewat innerHTML, sehingga nama mahasiswa berisi tag img/script ikut
+            // dieksekusi browser (DOM-based / Stored XSS). Sekarang setiap sel diisi dengan
+            // textContent, sehingga isi data selalu tampil sebagai teks biasa.
             json.data.forEach(mhs => {
-                tbody.innerHTML += `
-                    <tr>
-                        <td>${mhs.nim}</td>
-                        <td>${mhs.nama}</td>
-                        <td>${mhs.jurusan}</td>
-                        <td>${mhs.ipk}</td>
-                        <td>
-                            <button class="btn-hapus" onclick="hapusViaApi(${mhs.id})">Hapus (DELETE)</button>
-                        </td>
-                    </tr>
-                `;
+                const tr = document.createElement('tr');
+                [mhs.nim, mhs.nama, mhs.jurusan, mhs.ipk].forEach(nilai => {
+                    const td = document.createElement('td');
+                    td.textContent = nilai;
+                    tr.appendChild(td);
+                });
+
+                const tdAksi = document.createElement('td');
+                const btn = document.createElement('button');
+                btn.className = 'btn-hapus';
+                btn.textContent = 'Hapus (DELETE)';
+                btn.addEventListener('click', () => hapusViaApi(mhs.id));
+                tdAksi.appendChild(btn);
+                tr.appendChild(tdAksi);
+
+                tbody.appendChild(tr);
             });
         }
 

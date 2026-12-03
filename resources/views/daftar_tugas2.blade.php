@@ -102,6 +102,20 @@
         <li><a href="https://github.com/Agun22/belajar-laravel" target="_blank">Repositori GitHub</a></li>
     </ul>
 
+    <h2>Pertemuan 19 - Keamanan Web (XSS &amp; SQL Injection)</h2>
+    <p><b>Latihan:</b> Laboratorium Uji Keamanan Web</p>
+    <ul>
+        <li><a href="{{ url('/lab-keamanan') }}">Lab Keamanan</a></li>
+        <li><a href="{{ url('/lab-keamanan?q=%27%20OR%20%271%27%3D%271') }}">Uji SQL Injection: ' OR '1'='1</a></li>
+        <li><a href="{{ url('/lab-keamanan?sort=id%3BDROP') }}">Uji sort=id;DROP</a></li>
+    </ul>
+    <p><b>Tugas:</b> Audit Keamanan Proyek Mandiri</p>
+    <ul>
+        <li><a href="{{ url('/audit-keamanan') }}">Lembar Kerja Audit Keamanan</a></li>
+        <li><a href="{{ url('/perpus/katalog-api') }}">Pencarian Buku (uji SQLi &amp; XSS)</a></li>
+        <li><a href="{{ url('/client-mahasiswa') }}">Portal Mahasiswa (perbaikan XSS)</a></li>
+    </ul>
+
     <hr>
     <p><a href="{{ url('/daftar-tugas') }}">Lihat versi berwarna (/daftar-tugas)</a></p>
 </body>
