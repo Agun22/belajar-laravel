@@ -9,6 +9,7 @@ use App\Http\Controllers\PerpusAuthController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LaporanLaboratoriumController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\KeamananController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -111,3 +112,9 @@ Route::view('/lkm-git', 'lkm_git');
 
 // ===== HALAMAN INDUK VERSI SEDERHANA (polos, tanpa desain) =====
 Route::view('/daftar-tugas2', 'daftar_tugas2');
+
+// ===== LATIHAN 19: Laboratorium Uji Keamanan Web (Anti-XSS & Anti-SQL Injection) =====
+Route::prefix('lab-keamanan')->group(function () {
+    Route::get('/', [KeamananController::class, 'index']);
+    Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
+});
